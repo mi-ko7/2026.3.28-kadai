@@ -1,0 +1,1626 @@
+@use "sass:map";
+
+$breakpoints: (
+  // ① スマホ (767px以下)
+  sp: "screen and (max-width: 767px)",
+
+  // ② タブレットのみ (768px 〜 1024px)
+  tab: "screen and (min-width: 768px) and (max-width: 1024px)",
+
+  // ③ PC (1025px以上)
+  pc: "screen and (min-width: 1025px)",
+
+  // ④ タブレット以上（PCも含める便利な設定）
+  md: "screen and (min-width: 768px)"
+);
+
+@mixin mq($breakpoint: pc) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+
+/* ====================================
+   共通
+   ==================================== */
+
+.section__title {
+  font-family: Noto Sans JP;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.5;
+  text-align: center;
+
+  @include mq(pc) {
+    font-size: 32px;
+
+  }
+}
+
+/*改行*/
+/* スマホでは普通に表示される */
+.pc-none {
+  display: inline;
+}
+
+/* パソコン */
+@include mq(pc) {
+  .pc-none {
+    display: none;
+    /* 改行を消す */
+  }
+
+}
+
+
+
+/* ====================================
+   header ヘッダー
+   ==================================== */
+
+
+.header {
+  background-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+
+    @include mq(pc) {
+
+      width: 100%;
+      margin: 0 auto;
+      height: 96px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    padding-left: 15px;
+
+    a {
+      display: block;
+    }
+
+    img {
+      width: 139px;
+      height: auto;
+    }
+
+    @include mq(pc) {
+      padding-left: 20px;
+
+      img {
+        width: 227px;
+      }
+    }
+  }
+
+  &__btns {
+    display: flex;
+    height: 100%;
+  }
+
+  // 資料請求ボタン個別の設定
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: 64px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    background-color: #0081c6;
+
+    img {
+      width: 24px;
+      height: auto;
+    }
+
+
+    @include mq(pc) {
+      width: 189px;
+      flex-direction: row;
+      gap: 7px;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 16px;
+
+      img {
+        width: 32px;
+      }
+
+    }
+
+
+  }
+
+  // メニューボタン個別の設定
+  &__menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 64px;
+    color: #fff;
+    background-color: #333;
+    font-size: 10px;
+    font-weight: 400;
+    font-family: Noto Sans JP;
+
+    @include mq(pc) {
+      display: none;
+    }
+  }
+
+}
+
+/* ====================================
+  header__nav　ナビゲーション
+   ==================================== */
+
+/* PCナビはスマホでは隠す */
+.header__nav {
+  display: none;
+
+  @include mq(pc) {
+    display: block;
+
+    .nav__list {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .nav__item {
+
+      a {
+        font-family: Noto Sans JP;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1;
+        color: #007FC6;
+
+      }
+    }
+  }
+}
+
+/* ====================================
+  drawer　ドロワーメニュー
+   ==================================== */
+
+
+/* ドロワーメニュー本体（見本の青いメニュー） */
+.drawer__nav {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  ;
+  /* 最初は画面の外 */
+  width: 100%;
+  height: calc(100vh - 64px);
+  background-color: #0081c6;
+  color: #fff;
+  z-index: 999;
+  /* 2. 初期状態：右側へ100%分追い出す（これで隠れる） */
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+
+  /* 【重要】PCではドロワー自体を消す */
+  @include mq(pc) {
+    display: none;
+  }
+
+  &.is-open {
+    transform: translateX(0);
+    /* クラスがついたら画面内に戻る */
+  }
+
+  .drawer__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .drawer__nav-item {
+    border-bottom: 1px solid #fff;
+
+    a {
+      display: block;
+      padding: 24px 24px 24px 16px;
+      color: #fff;
+      text-decoration: none;
+      font-family: Noto Sans JP;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+
+      .header__icon {
+        margin-right: 12px;
+      }
+    }
+  }
+
+}
+
+/* ====================================
+ hamburger　ハンバーガーアイコン
+   ==================================== */
+
+.hamburger {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+
+  &__bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #fff;
+    transition: all 0.3s;
+
+    &:nth-child(1) {
+      top: 10px;
+    }
+
+    &:nth-child(2) {
+      top: 20px;
+    }
+
+    &:nth-child(3) {
+      top: 30px;
+    }
+  }
+}
+
+/* ボタンに .is-open クラスがついた時（×印に変身） */
+.header__menu-btn.is-open {
+  .hamburger__bar {
+    &:nth-child(1) {
+      transform: translateY(10px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+
+
+
+/* ====================================
+   mv メインビジュアル
+   ==================================== */
+
+.mv {
+  background: linear-gradient(287.03deg, #02D1FF 0%, #007FC6 100%);
+  padding-top: 40px;
+  padding-bottom: 26px;
+  color: #fff;
+  text-align: center;
+  position: relative;
+
+  &__inner {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column; // スマホは縦並び
+    align-items: center;
+
+    @include mq(pc) {
+      max-width: 1200px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  &__content {
+    padding-bottom: 44px;
+
+    @include mq(pc) {
+      flex: 1;
+      padding-bottom: 0;
+    }
+  }
+
+  &__sub-copy {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+
+    @include mq(pc) {
+      font-size: 20px;
+      text-align: left;
+    }
+
+  }
+
+  &__main-copy {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.8;
+    padding-top: 18px;
+
+    @include mq(pc) {
+      font-size: 56px;
+      line-height: 1.5;
+
+    }
+
+  }
+
+  &__text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+    padding-top: 24px;
+
+    @include mq(pc) {
+      text-align: left;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.5;
+
+    }
+
+  }
+
+  &__list {
+    padding-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+
+    @include mq(pc) {
+      justify-content: flex-start;
+      gap: 22px;
+      padding-top: 37px;
+    }
+  }
+
+  &__item {
+    background-color: #fff;
+    color: #007FC6;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #007FC6;
+
+    @include mq(pc) {
+      width: 164px;
+      height: 164px;
+
+    }
+
+  }
+
+  &__label {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+
+    @include mq(pc) {
+      font-size: 24px;
+    }
+
+
+  }
+
+  &__number {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    padding-top: 18px;
+
+    &::after {
+      content: "*1";
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      color: #333333;
+
+    }
+
+    @include mq(pc) {
+      font-size: 32px;
+    }
+
+  }
+
+
+  &__sub-text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    padding-top: 24px;
+
+    @include mq(pc) {
+      padding-top: 27px;
+    }
+  }
+
+  &__image {
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    @include mq(pc) {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+  }
+
+  /* ====================================
+   form 資料請求フォーム
+   ==================================== */
+
+  .form-container {
+    padding: 8px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 343px;
+    margin: 0 auto;
+    border-radius: 5px;
+    text-align: center;
+
+    @include mq(pc) {
+      max-width: 400px;
+    }
+
+
+    .form-title {
+      background-color: #007FC6;
+      color: #fff;
+      font-family: Noto Sans JP;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      padding: 18px 20px;
+      border-radius: 5px;
+      margin-bottom: 25px;
+    }
+
+    .form-inner {
+      padding: 0 10px 20px; // 内側に少し余白
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 15px;
+
+      .form-group {
+        flex: 1; // 均等に幅を分ける
+        margin-bottom: 0; // 下の余白を消す
+        // ここで幅を約159pxに制限（gapを考慮した計算）
+        max-width: calc(50% - 4.5px);
+      }
+    }
+
+    // 入力エリア全般の共通設定
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+
+
+      label {
+        font-family: Noto Sans JP;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1;
+        color: #333333;
+
+        &::after {
+          content: "*";
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 1;
+          color: #F90000;
+        }
+
+      }
+
+      input {
+        width: 100%;
+        height: 48px;
+        padding: 0 15px;
+        border: 1px solid #CED4DA;
+        background-color: #F5F8FA;
+        border-radius: 4px;
+        font-family: Noto Sans JP;
+        font-size: 16px;
+        box-sizing: border-box; // これ重要！paddingを含めた幅にする
+      }
+
+      input::placeholder {
+        color: #AAAAAA;
+        opacity: 1;
+      }
+
+      input::-webkit-input-placeholder {
+        color: #AAAAAA;
+      }
+
+      input::-moz-placeholder {
+        color: #AAAAAA;
+      }
+    }
+
+    .form-privacy {
+      font-family: Noto Sans JP;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #333;
+      padding-top: 24px;
+      text-align: left;
+
+    }
+
+    .form-btn {
+      background-color: #007FC6;
+      color: #fff;
+      width: 246px;
+      height: 42px;
+      opacity: 1;
+      border-radius: 25px;
+      margin-top: 40px;
+
+    }
+
+  }
+
+
+}
+
+/* ====================================
+   works 広告
+   ==================================== */
+.works {
+  padding-top: 40px;
+
+  @include mq(pc) {
+    padding-top: 80px;
+
+  }
+
+
+  &__inner {
+    margin: 0 auto;
+    padding: 0 17px;
+
+    @include mq(pc) {
+      max-width: 1200px;
+
+    }
+  }
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+
+    @include mq(pc) {
+      font-size: 32px;
+
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 30px;
+
+    img {
+      width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    @include mq(pc) {
+      flex-direction: row;
+      gap: 84px;
+      padding-top: 40px;
+
+      img {
+        width: 428px;
+      }
+    }
+  }
+
+  &__item {}
+
+  /* ====================================
+   works 広告 swiper ループスライダー
+   ==================================== */
+  &__logo-swiper {
+    overflow: hidden;
+    padding: 40px 0 0;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding-left: calc(50vw - 50%);
+    padding-right: calc(50vw - 50%);
+
+    @include mq(pc) {
+      padding: 64px 0 0;
+
+    }
+  }
+
+  &__logo-list.swiper-wrapper {
+    transition-timing-function: linear;
+    /* これを入れないと、6秒かけて動いたあとに一瞬だけ「溜め」ができてしまいます */
+    transition-timing-function: linear !important;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    gap: 63px;
+  }
+
+  &__logo-item {
+    width: 160px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+      width: 160px;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+
+}
+
+/* ====================================
+   about CareSendについて
+   ==================================== */
+.about {
+
+  padding-top: 72px;
+
+  @include mq(pc) {
+    padding-top: 96px;
+  }
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+  }
+
+  &__text {
+    padding-top: 63px;
+
+    p {
+      font-family: Noto Sans JP;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: center;
+
+    }
+
+    @include mq(pc) {
+      padding-top: 51px;
+
+      p {
+        font-size: 24px;
+
+      }
+    }
+  }
+
+
+  span {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.8;
+    text-align: center;
+    color: #007FC6;
+
+    @include mq(pc) {
+      font-size: 32px;
+    }
+  }
+
+  &__image {
+    background-color: #F9F9F9;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+  }
+
+}
+
+
+/* ====================================
+   feature CareSendの特徴
+   ==================================== */
+.feature {
+
+  padding-top: 72px;
+
+  @include mq(pc) {
+    padding-top: 96px;
+
+  }
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+  }
+
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.5;
+    text-align: center;
+    color: #F47500;
+  }
+
+  &__list {
+    padding-top: 51px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include mq(pc) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  &__item {
+    border: 1px solid #007FC6
+  }
+
+  &__logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 14px 0 19px;
+
+    img {
+      max-width: 116px;
+      height: auto;
+    }
+  }
+
+  &__text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    padding: 19px 30px 22px;
+
+    @include mq(pc) {
+      padding: 18px 32px;
+    }
+  }
+}
+
+/* ====================================
+   cta 行動喚起
+   ==================================== */
+.cta {
+  background-image: url(../img/background-4876988_1280\ 1.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  margin-top: 31px;
+  padding: 40px 0 56px;
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+  }
+
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.8;
+    text-align: center;
+    color: #fff;
+    padding-bottom: 39px;
+
+  }
+
+  &__btn-area {}
+
+  &__btn {
+    width: 320px;
+    height: 52px;
+    opacity: 1;
+    border-radius: 25px;
+    background-color: #fff;
+    color: #007FC6;
+    padding: 16px 50px;
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+
+  }
+}
+
+/* ====================================
+   case 導入事例
+   ==================================== */
+.case {
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 72px 0 17px;
+    position: relative;
+  }
+
+  /* ====================================
+   case 導入事例 swiper ループスライダー
+   ==================================== */
+
+  &__container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+
+  }
+
+  &__swiper {
+    width: 100%;
+    padding: 40px 0;
+    overflow: hidden;
+
+  }
+
+  &__list.swiper-wrapper {
+    padding-top: 57px;
+  }
+
+  &__item {
+    height: auto;
+    width: 311px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-top-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0px 5px 8px 3px #33333340;
+    padding: 31px 10px 20px;
+
+  }
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.8;
+
+    span {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #007FC6;
+    }
+  }
+
+  &__text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.8;
+    padding-top: 24px;
+
+  }
+
+  &__logo {
+    width: 164px;
+    margin-top: auto;
+    text-align: right;
+    padding-top: 46px;
+  }
+}
+
+
+/* 前へ次への矢印カスタマイズ */
+.swiper-button-prev,
+.swiper-button-next {
+  height: 20px;
+  width: 20px;
+
+  /* デフォルトの「>」という文字を消す */
+  &::after {
+    display: none;
+  }
+
+  /* 背景画像の設定 */
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+/* 前への矢印カスタマイズ */
+.swiper-button-prev {
+  left: -30px;
+
+  background-image: url(../img/arrow-01.svg);
+}
+
+/* 次への矢印カスタマイズ */
+.swiper-button-next {
+  right: -30px;
+
+  background-image: url(../img/arrow-02.svg);
+}
+
+/* 押しやすくするためにクリック判定を広げる（隠し技） */
+.swiper-button-prev::before,
+.swiper-button-next::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 画像サイズ調整 */
+.swiper-slide img {
+  height: auto;
+  width: 100%;
+}
+
+/* ====================================
+   price 料金
+   ==================================== */
+.price {
+  background-color: #F9F9F9;
+  padding-top: 72px;
+
+  @include mq(pc) {
+    padding-top: 96px;
+
+  }
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  &__list {
+    padding: 31px 0 48px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    @include mq(pc) {
+      padding: 69px 0 48px;
+    }
+  }
+
+  &__item {
+    background-color: #fff;
+    color: #007FC6;
+    width: 96px;
+    height: 91px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 4px 0px #33333340;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    &::before {
+      content: "";
+      display: block;
+      background: #007FC6;
+      width: 100%;
+      height: 6px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 5px 5px 0 0;
+    }
+
+    @include mq(pc) {
+      width: 296px;
+      height: 277px;
+
+      &::before {
+        height: 12px;
+      }
+
+    }
+  }
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    text-align: center;
+    color: #333333;
+
+    @include mq(pc) {
+      font-size: 24px;
+    }
+  }
+
+  &__number {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    text-align: center;
+    color: #007FC6;
+
+    span {
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      text-align: center;
+      color: #000000;
+    }
+
+    @include mq(pc) {
+      font-size: 96px;
+
+      span {
+        font-size: 32px;
+      }
+    }
+  }
+
+  &__text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #333;
+    text-align: left;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    @include mq(pc) {
+      font-size: 14px;
+    }
+  }
+}
+
+
+
+/* ====================================
+   faq よくある質問
+   ==================================== */
+.faq {
+  background-color: #F9F9F9;
+  padding-top: 89px;
+  padding-bottom: 72px;
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+  }
+
+  &__wrapper {}
+
+  &__list {
+    padding-top: 48px;
+  }
+
+  &__item {
+    background-color: #fff;
+    margin-bottom: 24px;
+    border-radius: 10px;
+
+    &:last-child {
+      margin-bottom: 0; // 一番下の項目の余白は消しておく
+    }
+
+    // 開いている状態のスタイル
+    &.is-active {
+
+      .faq__question {
+        background-color: #007FC6;
+        color: #FFFFFF;
+        border-radius: 10px 10px 0 0;
+
+        &::before {
+          background-color: #fff;
+          color: #007FC6;
+        }
+      }
+
+      .faq__icon {
+        &::before {
+          background-color: #fff;
+        }
+
+        &::after {
+          transform: translateX(-50%) rotate(90deg);
+          background-color: #fff;
+          opacity: 0; // 縦棒を消して「－」に
+        }
+      }
+    }
+  }
+
+  &__toggle {
+    display: none;
+  }
+
+  &__question {
+
+    /* 追加：+(absolute)の基準点にする */
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 16px 40px 16px 0;
+    /* 右側に+用の余白を作る */
+
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+
+    &::before {
+      content: "Q";
+      font-family: Goldman;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1;
+      background-color: #007FC6;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      padding: 8px 10px;
+      /* Qの丸のデザイン。transitionを入れると色変えがスムーズ */
+      transition: all 0.3s ease;
+      margin-right: 14px;
+      margin-left: 10px;
+    }
+
+    @include mq(pc) {
+      font-size: 16px;
+    }
+
+  }
+
+  // ★ ＋アイコンの土台 
+  &__icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+
+    // 横棒（－）
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #333;
+      transform: translateY(-50%);
+    }
+
+    // 縦棒（これがあるから＋に見える）
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background-color: #333;
+      transform: translateX(-50%);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+  }
+
+  &__answer {
+    overflow: hidden;
+    /* はみ出た中身を隠す */
+    max-height: 0;
+    /* 最初は高さを0にする */
+    opacity: 0;
+    /* 最初は透明にする */
+    transition: all 0.5s ease;
+    /* 0.5秒かけてフワッと動かす */
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+
+    @include mq(pc) {
+      font-size: 16px;
+    }
+  }
+
+  // ------------------------------------
+  // 開閉のロジック
+  // ------------------------------------
+  // チェックが入った直後の .faq__question のスタイル
+  &__toggle:checked {
+
+    // チェックが入ったら、縦棒を回転させて横棒に重ねる（＝マイナスになる）
+    +.faq__question .faq__icon::after {
+      transform: translateX(-50%) rotate(90deg);
+      opacity: 0;
+    }
+  }
+
+  // チェックが入った要素の「次々にある」answerを表示する
+  &__toggle:checked~&__answer {
+    max-height: 1000px;
+    /* 中身が入る十分な高さを指定（※） */
+    opacity: 1;
+    /* 不透明にする */
+    padding: 15px 10px;
+    /* 開いたときだけ上下余白を作る */
+  }
+}
+
+/* ====================================
+   download 資料を 無料でダウンロード
+   ==================================== */
+.download {
+  background: linear-gradient(287.03deg, #02D1FF 0%, #007FC6 100%);
+  color: #fff;
+  padding-bottom: 46px;
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+
+
+  }
+
+
+  &__title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.5;
+    letter-spacing: 0%;
+    text-align: center;
+    padding-top: 72px;
+
+
+    @include mq(pc) {
+      font-size: 32px;
+    }
+  }
+
+  &__text {
+    font-family: Noto Sans JP;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    padding-top: 23px;
+
+    @include mq(pc) {
+      font-size: 16px;
+      padding-top: 32px;
+      padding-bottom: 72px;
+      text-align: left;
+    }
+
+  }
+
+  &__content {
+    display: block;
+
+    @include mq(pc) {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 35px;
+      margin-top: 79px;
+    }
+  }
+
+  &__box {
+    @include mq(pc) {
+      flex: 1;
+      max-width: 440px;
+    }
+  }
+
+  /* ====================================
+   download 画像リスト
+   ==================================== */
+
+  &__list {
+    position: relative;
+    padding: 0;
+    margin: 64px auto 40px;
+    /* ★ 上のテキストとの間隔（見本を参考に調整） */
+    max-width: 400px;
+    /* ★ 画像2枚が収まるくらいの幅に設定（適宜調整） */
+    height: 300px;
+    /* ★ 画像が重なった状態の全体の高さを確保する */
+
+    @include mq(pc) {
+      margin: 0;
+      max-width: 420px;
+      height: 300px;
+      flex: 1;
+    }
+  }
+
+  &__item {
+    position: absolute;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    // 1枚目の画像（事例紹介：左下）
+    &:nth-child(1) {
+      left: -5px;
+      bottom: 33px;
+      z-index: 2;
+      /* ★ 1枚目を手前に持ってくる */
+    }
+
+    // 2枚目の画像（業務改善事例：右上）
+    &:nth-child(2) {
+      right: 0;
+      top: 0;
+      z-index: 1;
+      /* ★ 2枚目を奥にする */
+    }
+  }
+
+
+  /* ====================================
+   form 資料請求フォーム
+   ==================================== */
+
+  .form-container {
+    padding: 8px;
+    background-color: #fff;
+    width: 100%;
+    max-width: 343px;
+    margin: 0 auto;
+    border-radius: 5px;
+    text-align: center;
+
+    @include mq(pc) {
+      margin: 0;
+      flex-shrink: 0;
+      min-width: 400px;
+    }
+
+
+    .form-title {
+      background-color: #007FC6;
+      color: #fff;
+      font-family: Noto Sans JP;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      padding: 18px 20px;
+      border-radius: 5px;
+      margin-bottom: 25px;
+    }
+
+    .form-inner {
+      padding: 0 10px 20px; // 内側に少し余白
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 15px;
+
+      .form-group {
+        flex: 1; // 均等に幅を分ける
+        margin-bottom: 0; // 下の余白を消す
+        // ここで幅を約159pxに制限（gapを考慮した計算）
+        max-width: calc(50% - 4.5px);
+      }
+    }
+
+    // 入力エリア全般の共通設定
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+
+
+      label {
+        font-family: Noto Sans JP;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1;
+        color: #333333;
+
+        &::after {
+          content: "*";
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 1;
+          color: #F90000;
+        }
+
+      }
+
+      input {
+        width: 100%;
+        height: 48px;
+        padding: 0 15px;
+        border: 1px solid #CED4DA;
+        background-color: #F5F8FA;
+        border-radius: 4px;
+        font-family: Noto Sans JP;
+        font-size: 16px;
+        box-sizing: border-box; // これ重要！paddingを含めた幅にする
+      }
+
+      input::placeholder {
+        color: #AAAAAA;
+        opacity: 1;
+      }
+
+      input::-webkit-input-placeholder {
+        color: #AAAAAA;
+      }
+
+      input::-moz-placeholder {
+        color: #AAAAAA;
+      }
+    }
+
+    .form-privacy {
+      font-family: Noto Sans JP;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #333;
+      padding-top: 24px;
+      text-align: left;
+
+    }
+
+    .form-btn {
+      background-color: #007FC6;
+      color: #fff;
+      width: 246px;
+      height: 42px;
+      opacity: 1;
+      border-radius: 25px;
+      margin-top: 40px;
+
+    }
+
+  }
+
+
+}
+
+/* ====================================
+ 　footer フッター
+   ==================================== */
+.footer {
+  background-color: #fff;
+  padding: 24px 0;
+
+  &__inner {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 37px;
+
+  }
+
+  &__logo {
+    width: 227px;
+    height: auto;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__copyright {
+    text-align: center;
+    font-family: Goldman;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1;
+    color: #333333;
+
+  }
+}
